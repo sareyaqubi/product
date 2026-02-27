@@ -1,0 +1,132 @@
+:root {
+  --container-width: 1100px;
+  --radius: 14px;
+}
+
+body {
+  margin: 0;
+  background: transparent; /* background handled in index.css */
+  color: var(--text);
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+  border-radius: 28px;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  margin-left: 1.25rem;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav-link.active {
+  color: var(--accent);
+  background: rgba(124,92,255,0.06);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent) 0%, #5f47ff 100%);
+  color: white;
+  padding: 0.6rem 1.15rem;
+  text-decoration: none;
+  border-radius: 10px;
+  display: inline-block;
+  box-shadow: 0 8px 24px rgba(92,64,255,0.12);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,0.04);
+  color: var(--muted);
+  padding: 0.5rem 0.95rem;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.product-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 1.25rem;
+  border-radius: 18px 6px 18px 6px;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), box-shadow 260ms cubic-bezier(.2,.9,.3,1);
+  box-shadow: 0 8px 30px rgba(255,255,255,0.035);
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 18px 48px rgba(255,255,255,0.055);
+}
+
+/* Slight angled top-right cut for cards for a modern shape */
+.product-card {
+  clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
+}
+
+.details-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding: 2.5rem;
+  border-radius: 20px 8px 20px 8px;
+  max-width: 700px;
+  margin: 0 auto;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 10px 36px rgba(255,255,255,0.03);
+}
+
+/* Give details card a different angled shape */
+.details-card {
+  clip-path: polygon(5% 0, 100% 4%, 95% 100%, 0 96%);
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.category-tag {
+  background: rgba(255,255,255,0.02);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+

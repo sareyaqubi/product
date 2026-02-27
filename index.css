@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --bg: #030617; /* deeper near-black navy */
+  --surface: #0b1524; /* page surface */
+  --card: #0f2133; /* card background */
+  --glass: rgba(255,255,255,0.03);
+  --glass-border: rgba(255,255,255,0.04);
+  --accent: #7C5CFF; /* violet accent */
+  --accent-2: #4CE2C3; /* teal accent */
+  --muted: #94a3b8;
+  --text: #e6f0ff;
+  --radius: 12px;
+  --transition: 300ms cubic-bezier(.2,.9,.3,1);
+  --shadow-elev: 0 10px 30px rgba(255,255,255,0.03);
+  color-scheme: dark;
+  color: var(--text);
+  background-color: var(--bg);
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.06), transparent), var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--accent-2); }
+
+h1 { font-size: 2.4rem; line-height: 1.05; margin: 0 0 .6rem 0; }
+
+button {
+  border-radius: 10px;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: linear-gradient(90deg, var(--accent) 0%, #5f47ff 100%);
+  color: white;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+button:hover { transform: translateY(-3px); box-shadow: var(--shadow-elev); }
+button:active { transform: translateY(-1px); }
+button:focus { outline: 3px solid rgba(124,92,255,0.18); outline-offset: 2px; }
+
+/* Utility transitions for interactive elements */
+.soft-transition { transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition: 0ms; }
+}
